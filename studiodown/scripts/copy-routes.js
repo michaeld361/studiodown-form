@@ -6,7 +6,7 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const dist = join(__dirname, '..', 'dist');
 const src = join(dist, 'index.html');
 
-const routes = ['darlings', 'bouteille', 'yellowtail'];
+const routes = ['darlings', 'bouteille', 'yellowtail', 'folio'];
 
 for (const route of routes) {
   const dir = join(dist, route);

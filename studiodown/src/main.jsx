@@ -4,6 +4,7 @@ import ReactDOM from 'react-dom/client'
 const DarlingsApp = lazy(() => import('./App'))
 const BouteilleApp = lazy(() => import('./BouteilleApp'))
 const YellowTailApp = lazy(() => import('./YellowTailApp'))
+const FolioApp = lazy(() => import('./FolioApp'))
 
 function Router() {
   const path = window.location.pathname.replace(/\/+$/, '') || '/'
@@ -13,6 +14,7 @@ function Router() {
     '/darlings':   DarlingsApp,
     '/bouteille':  BouteilleApp,
     '/yellowtail': YellowTailApp,
+    '/folio':      FolioApp,
   }
 
   const App = routes[path]
