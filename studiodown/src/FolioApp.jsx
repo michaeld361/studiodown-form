@@ -225,6 +225,7 @@ export default function FolioApp() {
   const [data, setData] = useState({});
   const [entering, setEntering] = useState(true);
   const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState("");
   const [transitioning, setTransitioning] = useState(false);
 
   useEffect(() => {
@@ -278,19 +279,28 @@ export default function FolioApp() {
   const handleNext = async () => {
     if (step === STEPS.length - 1) {
       setSubmitting(true);
+      setSubmitError("");
       try {
-        await fetch(`${SUPABASE_URL}/rest/v1/discoveries`, {
+        const response = await fetch(`${SUPABASE_URL}/rest/v1/discoveries`, {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
             apikey: SUPABASE_ANON_KEY,
             Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
           },
-          body: JSON.stringify({ project: "FOLIO", data, submitted_at: new Date().toISOString() }),
+          body: JSON.stringify({
+            data: { project: "FOLIO", ...data },
+            submitted_at: new Date().toISOString(),
+          }),
         });
-      } catch (err) { console.error("Submit error:", err); }
-      clearCache();
-      setTimeout(() => { setSubmitting(false); setView("done"); }, 1200);
+        if (!response.ok) throw new Error(await response.text());
+        clearCache();
+        setTimeout(() => { setSubmitting(false); setView("done"); }, 1200);
+      } catch (err) {
+        console.error("Submit error:", err);
+        setSubmitting(false);
+        setSubmitError("We couldn't send your answers. Please try again, or email hello@studiodown.com.");
+      }
     } else {
       setStep(step + 1);
     }
@@ -459,6 +469,13 @@ export default function FolioApp() {
               transition: "all 0.3s ease",
             }}>{submitting ? "Sending..." : step === STEPS.length - 1 ? "Submit" : "Continue"}</button>
           </div>
+          {submitError && (
+            <p role="alert" style={{
+              position: "fixed", bottom: 98, left: 32, right: 32, zIndex: 11,
+              maxWidth: 560, margin: "0 auto", color: "#f0a0a0", fontSize: 13,
+              fontFamily: "'Outfit', sans-serif", lineHeight: 1.5, textAlign: "right",
+            }}>{submitError}</p>
+          )}
         </div>
       )}
 
