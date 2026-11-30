@@ -1,4 +1,4 @@
-import { mkdirSync, copyFileSync } from 'fs';
+import { mkdirSync, copyFileSync, existsSync } from 'fs';
 import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
 
@@ -15,6 +15,14 @@ for (const route of routes) {
   mkdirSync(dir, { recursive: true });
   copyFileSync(src, join(dir, 'index.html'));
   console.log(`  ✓ /${route}/index.html`);
+}
+
+// Render skips rewrite rules when a file exists. yellow-tail.html is that
+// file for /yellow-tail, so the SPA catch-all does not swallow the no-slash URL.
+const filmIndex = join(dist, 'yellow-tail', 'index.html');
+if (existsSync(filmIndex)) {
+  copyFileSync(filmIndex, join(dist, 'yellow-tail.html'));
+  console.log('  ✓ /yellow-tail.html');
 }
 
 console.log(`\nCopied index.html to ${routes.length} route directories.\n`);
