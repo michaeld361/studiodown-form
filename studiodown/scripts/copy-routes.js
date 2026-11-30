@@ -6,6 +6,8 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const dist = join(__dirname, '..', 'dist');
 const src = join(dist, 'index.html');
 
+// Case-study questionnaires only. Vendored product sites such as yellow-tail
+// already have their own index.html and must not be overwritten.
 const routes = ['darlings', 'bouteille', 'yellowtail', 'folio'];
 
 for (const route of routes) {
