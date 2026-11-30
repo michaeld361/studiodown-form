@@ -1,6 +1,13 @@
 <!doctype html>
 <html lang="en">
   <head>
+    <script>
+      // Render serves this shell for /yellow-tail (no slash). The film site
+      // lives at /yellow-tail/.
+      if (location.pathname === '/yellow-tail') {
+        location.replace('/yellow-tail/' + location.search + location.hash)
+      }
+    </script>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
